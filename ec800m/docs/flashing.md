@@ -4,8 +4,8 @@
 
 ## 1. 工具和驱动
 
-- Quectel QFlash（建议使用与你手上的包匹配的版本）
-- Quectel Windows USB 驱动
+- Windows QFlash 7.9，可在[移远软件资源中心](https://toolhub.quectel.com/)搜索，或向设备方案商获取
+- 与 EC800M 匹配的 Quectel Windows USB 驱动，可通过同一个资源中心获取
 - 原厂回滚包（必须保留）
 
 安装驱动后，设备会枚举出多个串口，名称和 COM 号因电脑而异：
@@ -25,7 +25,7 @@
 1. 安装匹配的 Quectel Windows USB 驱动。
 2. 确认识别到 EC800M，AT 口能执行 `ATI`。
 3. 准备原始回滚包和恢复包，核对 ZIP 条目及版本。
-4. 打开 QFlash，加载恢复 ZIP，波特率选择 **460800**。
+4. 打开 QFlash，加载适用于当前设备的 ZIP。恢复发布基线时使用 Releases 的 A01SV08 原版底包，波特率选择 **460800**。
 5. 如果设备已经在 `Quectel Download Port`，直接选择该端口并 Start。
 6. 如果设备处于正常 AT 模式，可先在 AT 口执行：
 

@@ -33,8 +33,8 @@ ESP32-S3 的 `xiaozhi.bin` 用于后台 OTA，`meijing-xinsi-2.0.4-merged.bin` �
 
 克隆仓库后，可以查看和修改 EC800M 的产品层源码。**编译应用需要另备匹配的 QuecOpen SDK。制作可供 QFlash 使用的整机包，还需要产品对应的原版底包。** 两项材料分别用于构建应用和保留设备原有的分区及底层镜像。
 
-1. 从[移远资源中心](https://developer.quectel.com/resource-download?pid=147&cid=16)或设备方案商获取适用于 `EC800MCN_LE` 的 QuecOpen C SDK。此工程对应固件基线 `EC800MCNNR01A01SV08_DTN` 和 SDK `LTE01R06A17_C_SDK_A`。
-2. 在 Windows 上准备 SDK 自带的 ARM GCC 9.2.1 / Gnumake。编译内核需要 ARM Compiler 5 和从 Arm 或单位许可证管理员取得的有效授权。QFlash 和 USB 驱动从移远或方案商获取。
+1. 从[移远资源中心](https://developer.quectel.com/resource-download?pid=147&cid=16)或设备方案商获取适用于 `EC800MCN_LE` 的 QuecOpen C SDK。此工程对应固件基线 `EC800MCNNR01A01SV08_DTN` 和 SDK `LTE01R06A17_C_SDK_A`。若资源中心没有这个版本，请凭这两个版本号联系设备方案商或移远 FAE 索取。
+2. 在 Windows 上准备 SDK 自带的 ARM GCC 9.2.1 / Gnumake。编译内核需要 ARM Compiler 5 和从 Arm 或单位许可证管理员取得的有效授权。在[移远软件资源中心](https://toolhub.quectel.com/)搜索 Windows QFlash 7.9 和适用于 EC800M 的 USB 驱动，或向方案商索取。只刷现有底包时只需要烧录工具和 USB 驱动。
 3. 按 SDK 集成指南把 `ec800m/venus/` 放到 SDK 的 `ql-application/threadx/venus/`，配置父级 Makefile 与链接脚本，然后在 SDK 根目录运行：
 
    ```bat
@@ -43,6 +43,8 @@ ESP32-S3 的 `xiaozhi.bin` 用于后台 OTA，`meijing-xinsi-2.0.4-merged.bin` �
    ```
 
 4. 烧录前确认板型、固件尾缀和 Wi-Fi 模组版本。从 [A01SV08 Releases](https://github.com/YuKeeH99/xiaoxin/releases/tag/ec800m-a01sv08) 下载原版底包，按 [QFlash 指南](ec800m/docs/flashing.md)核对和操作。
+
+EC800M 的 FGM840R Wi-Fi 子模组有独立固件。需要恢复或升级该模组时，请向设备方案商索取匹配的完整镜像或对应基线的差分升级包。详见 [Wi-Fi 模组说明](ec800m/docs/faq.md#2-wi-fi-模组固件在哪里)。
 
 ## 后台、密钥和设备配置
 

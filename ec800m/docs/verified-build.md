@@ -26,7 +26,7 @@ A01SV08 的 286 个产品函数全部链接存在；恢复包已记录 QFlash `1
 
 ## 3. 发货内容
 
-买家资料包中提供：
+以下为历史买家资料包清单。公开 [GitHub Releases](https://github.com/YuKeeH99/xiaoxin/releases/tag/ec800m-a01sv08) 提供 A01SV08 原版回滚包。需要下列定制恢复包或修复包时，请向设备方案商获取与硬件匹配的版本。
 
 - `venus/` 产品层源码和 `integration/` 集成脚本。
 - `EC800MCNNR01A01SV08_DTN_recovered.zip`：推荐恢复包。
