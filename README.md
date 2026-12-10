@@ -22,6 +22,16 @@
 
 ## EC800M 开发环境
 
+克隆仓库后，可以查看和修改 EC800M 的产品层源码。**编译应用需要另备匹配的 QuecOpen SDK。制作可供 QFlash 使用的整机包，还需要产品对应的原版底包。** 两项材料分别用于构建应用和保留设备原有的分区及底层镜像。
+
+| 材料 | 原始项目资料中的相对路径 | 用途 |
+| --- | --- | --- |
+| EC800M SDK 与 Windows 工具链 | `yiyuan-code/ql-sdk/` | 编译产品层，生成应用镜像 |
+| A01SV08 原版烧录底包 | `yiyuan-code/firmware/ec800m-a01sv08/EC800MCNNR01A01SV08_DTN.zip` | 原版回滚及制作同版本 QFlash 烧录包 |
+| QFlash 7.9 | `QFlash_V7.9_CN/` | 在 Windows 上向匹配的设备写入整机包 |
+
+手上只有 GitHub 源码时，SDK 可从移远资源中心或方案商获取。原版底包请向设备方案商索取完整文件名对应的版本，并按[烧录说明](ec800m/docs/flashing.md)核对校验值。
+
 1. 从[移远资源中心](https://developer.quectel.com/resource-download?pid=147&cid=16)或设备方案商获取适用于 `EC800MCN_LE` 的 QuecOpen C SDK。此工程对应固件基线 `EC800MCNNR01A01SV08_DTN` 和 SDK `LTE01R06A17_C_SDK_A`。
 2. 在 Windows 上准备 SDK 自带的 ARM GCC 9.2.1 / Gnumake。编译内核需要 ARM Compiler 5 和从 Arm 或单位许可证管理员取得的有效授权。QFlash 和 USB 驱动从移远或方案商获取。
 3. 按 SDK 集成指南把 `ec800m/venus/` 放到 SDK 的 `ql-application/threadx/venus/`，配置父级 Makefile 与链接脚本，然后在 SDK 根目录运行：
@@ -40,6 +50,8 @@
 - **模型 API Key 和访问令牌**从自选模型服务商的控制台生成，填入自己部署的后台配置。后台服务密钥由部署方生成，按后台教程在相关服务间配置。示例里的 `<ARK_API_KEY>`、`<MINIMAX_API_KEY>`、`<TOKEN>` 都需要按实际服务替换。保存实际值的配置文件请放在本地或部署环境中。
 
 ## 文件来源和许可
+
+GitHub 提供两套工程的源码和开发说明。本仓库未发布预编译的 ESP32-S3 OTA 镜像、EC800M 整机镜像或原版底包。
 
 两套工程分别沿用 [leyy-xxesp](https://github.com/YuKeeH99/leyy-xxesp) 和 [leyy-xxyy](https://github.com/YuKeeH99/leyy-xxyy) 的公开基线，快照分别为 `dbd673f` 和 `0e8af26`。工作目录中的编译缓存、SDK、工具链、QFlash、固件镜像、设备存储转储、构建日志和反编译资料留在本地。
 
