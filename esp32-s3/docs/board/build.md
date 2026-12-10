@@ -47,6 +47,21 @@ idf.py build
 
 首次编译会从 ESP-IDF 组件仓库下载依赖（约 470 MB），需要联网。依赖版本记录在 `dependencies.lock`，一般不需要手动改。
 
+### 复用本地组件改动
+
+[组件补丁](../../patches/local-component-changes.patch)保存了原始本地工程的三处修改，分别针对 `78/esp-ml307 2.2.0` 的 WebSocket 接收缓冲、`78/esp-wifi-connect 2.4.2` 的配网类访问范围，以及 `espressif/esp_lvgl_port 2.6.0` 的 LCD 同步刷屏失败处理。
+
+需要保留这些行为时，请在 `esp32-s3/` 下先运行 `idf.py reconfigure` 下载组件，然后执行：
+
+```bash
+git apply --check --directory=esp32-s3 patches/local-component-changes.patch
+git apply --directory=esp32-s3 patches/local-component-changes.patch
+idf.py build
+```
+
+如果从独立的 ESP32 工程目录运行 Git，请省略 `--directory=esp32-s3`。重新下载这些组件后需重新应用补丁。
+
+
 ## 4. 编译产物
 
 | 产物 | 路径 | 用途 |

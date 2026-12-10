@@ -1,0 +1,38 @@
+--- a/managed_components/78__esp-ml307/include/web_socket.h
++++ b/managed_components/78__esp-ml307/include/web_socket.h
+@@ -31,7 +31,7 @@
+     Transport *transport_;
+     std::thread receive_thread_;
+     bool continuation_ = false;
+-    size_t receive_buffer_size_ = 2048;
++    size_t receive_buffer_size_ = 2048*4;
+ 
+     std::map<std::string, std::string> headers_;
+     std::function<void(const char*, size_t, bool binary)> on_data_;
+--- a/managed_components/78__esp-wifi-connect/include/wifi_configuration_ap.h
++++ b/managed_components/78__esp-wifi-connect/include/wifi_configuration_ap.h
+@@ -29,7 +29,7 @@
+     WifiConfigurationAp(const WifiConfigurationAp&) = delete;
+     WifiConfigurationAp& operator=(const WifiConfigurationAp&) = delete;
+ 
+-private:
++
+     // Private constructor
+     WifiConfigurationAp();
+     ~WifiConfigurationAp();
+--- a/managed_components/espressif__esp_lvgl_port/src/lvgl9/esp_lvgl_port_disp.c
++++ b/managed_components/espressif__esp_lvgl_port/src/lvgl9/esp_lvgl_port_disp.c
+@@ -686,7 +686,12 @@
+             xSemaphoreTake(disp_ctx->trans_sem, portMAX_DELAY);
+         }
+     } else {
+-        esp_lcd_panel_draw_bitmap(disp_ctx->panel_handle, offsetx1, offsety1, offsetx2 + 1, offsety2 + 1, color_map);
++        esp_err_t ret = esp_lcd_panel_draw_bitmap(disp_ctx->panel_handle, offsetx1, offsety1, offsetx2 + 1, offsety2 + 1, color_map);
++        if (ret != ESP_OK) {
++            ESP_LOGE(TAG, "Failed to draw bitmap: %s", esp_err_to_name(ret));
++            /* A failed synchronous transfer does not invoke on_color_trans_done. */
++            lv_disp_flush_ready(drv);
++        }
+     }
+ 
+     if (disp_ctx->disp_type == LVGL_PORT_DISP_TYPE_RGB || (disp_ctx->disp_type == LVGL_PORT_DISP_TYPE_DSI && (disp_ctx->flags.direct_mode || disp_ctx->flags.full_refresh))) {
