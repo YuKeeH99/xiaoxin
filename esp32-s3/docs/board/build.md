@@ -54,12 +54,12 @@ idf.py build
 需要保留这些行为时，请在 `esp32-s3/` 下先运行 `idf.py reconfigure` 下载组件，然后执行：
 
 ```bash
-git apply --check --directory=esp32-s3 patches/local-component-changes.patch
-git apply --directory=esp32-s3 patches/local-component-changes.patch
+git apply --check patches/local-component-changes.patch
+git apply patches/local-component-changes.patch
 idf.py build
 ```
 
-如果从独立的 ESP32 工程目录运行 Git，请省略 `--directory=esp32-s3`。重新下载这些组件后需重新应用补丁。
+重新下载这些组件后需重新应用补丁。
 
 
 ## 4. 编译产物
