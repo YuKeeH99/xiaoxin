@@ -57,14 +57,10 @@ AT+OTA=<地址>,<端口>    触发 Wi-Fi 模组自行 OTA
 - WebSocket：语音数据、控制指令、状态上报
 - 设备注册：获取设备编号和绑定信息
 
-OTA 地址和注册地址在：
+发布的 A01SV08 原版底包使用原厂的后台配置。使用本仓库的 EC800M 源码接入自建后台时，按后台实现调整以下编译期地址，再重新编译应用。
 
-```text
-app/src/vn_xiaozhi_app.c
-xiaozhi/src/vn_xiaozhi_ota.c
-```
-
-部署自己的后台时，需要同步修改这些地址。
+- 小智 OTA 地址为 `venus/app/src/vn_xiaozhi_app.c` 中的 `VN_XIAOZHI_OTA_URL`。
+- 设备注册使用 `venus/xiaozhi/src/vn_xiaozhi_ota.c` 中的 `VN_OTA_REGISTER_URL`，需要对应的注册接口。
 
 ## 4. OTA / FOTA
 
