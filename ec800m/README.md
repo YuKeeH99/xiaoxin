@@ -60,7 +60,7 @@ flowchart LR
 ### 方式一：只想使用设备
 
 1. 安装 Quectel USB 驱动。
-2. 打开 QFlash，加载恢复包。
+2. 从 [A01SV08 Releases](https://github.com/YuKeeH99/xiaoxin/releases/tag/ec800m-a01sv08) 下载原版刷机包，然后用 QFlash 加载。
 3. 在 AT 口执行 `AT+QDOWNLOAD=1`，或选择 `Quectel Download Port`。
 4. 点击 Start，等待 **100% PASS**。
 

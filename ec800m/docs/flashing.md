@@ -1,6 +1,6 @@
 # 烧录说明
 
-> 本仓库不包含烧录包。恢复烧录包请向卖家获取，并确认包名、版本和校验值。
+> 从 [A01SV08 Releases](https://github.com/YuKeeH99/xiaoxin/releases/tag/ec800m-a01sv08) 获取原版刷机包，下载后核对设备型号、固件版本和校验值。
 
 ## 1. 工具和驱动
 
@@ -41,7 +41,7 @@
 
 ## 3. 烧录包结构
 
-A01SV08 原版底包文件名为 `EC800MCNNR01A01SV08_DTN.zip`。向设备方案商索取对应文件。持有原始项目资料时，可在 `yiyuan-code/firmware/ec800m-a01sv08/` 找到该文件。
+A01SV08 原版底包文件名为 `EC800MCNNR01A01SV08_DTN.zip`。[下载原版 ZIP](https://github.com/YuKeeH99/xiaoxin/releases/download/ec800m-a01sv08/EC800MCNNR01A01SV08_DTN.zip)。
 
 原始资料中已核对的底包 SHA-256 为：
 

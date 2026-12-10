@@ -3,6 +3,8 @@
 > **本批设备的 USB 口只供电，不能当串口用。**
 > 所以本文没有“`idf.py flash` 烧录”这一步。正常升级走后台 OTA；整片烧录只用于售后维修或研发，需要板上的调试串口 / USB-TTL。
 
+使用预编译固件时，从 [ESP32-S3 新思版 v2.0.4 Releases](https://github.com/YuKeeH99/xiaoxin/releases/tag/esp32-s3-v2.0.4) 下载。后台 OTA 使用 `xiaozhi.bin`，板上调试串口整片恢复使用 `meijing-xinsi-2.0.4-merged.bin`。
+
 ## 1. 环境准备
 
 - ESP-IDF **5.5.1**（5.4 及以上一般也可）
