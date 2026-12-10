@@ -7,8 +7,8 @@
 
 ## 1. 环境准备
 
-- ESP-IDF **5.5.1**（5.4 及以上一般也可）
-- Python 3.8+
+- ESP-IDF **5.5.1**
+- ESP-IDF Python 环境中的 **ESP-IDF Component Manager 2.5.3**
 - Windows / Linux / macOS 均可，Linux 编译更快
 
 安装并激活 IDF：
@@ -21,6 +21,14 @@ C:\Espressif\frameworks\esp-idf-v5.5\export.ps1
 . $HOME/esp/esp-idf/export.sh
 ```
 
+激活 ESP-IDF 后，用其 Python 环境安装已验证的组件管理器版本：
+
+```bash
+python -m pip install "idf-component-manager==2.5.3"
+```
+
+旧版组件管理器 2.3.0 在干净构建时可能重新解析依赖，下载与表情组件不兼容的 LVGL 9.6。遇到这个错误时，建议从干净检出开始，并使用上述版本。此工程使用 LVGL 9.2.2。
+
 ## 2. 获取源码并选择板型
 
 ```bash
@@ -29,7 +37,7 @@ cd xiaoxin/esp32-s3
 idf.py menuconfig
 ```
 
-在 `Xiaozhi Assistant` → `Board Type` 中选择：
+需要重新选择板型时，在 `Xiaozhi Assistant` → `Board Type` 中选择：
 
 ```text
 美好憧憬科技ESP32-S3开发板(新思版)
@@ -37,30 +45,28 @@ idf.py menuconfig
 
 对应配置项为 `CONFIG_BOARD_TYPE_MEIJING_XINSI`。
 
-仓库已经附带验证过的 `sdkconfig`，默认板型就是 `meijing-xinsi`。直接构建即可使用此配置。新建配置时先执行 `idf.py set-target esp32s3`，再通过 `idf.py menuconfig` 选择新思板和匹配的 16 MB Flash 分区。
+仓库已经附带验证过的 `sdkconfig`，默认板型就是 `meijing-xinsi`，可以直接按下节配置依赖和构建。新建配置时先执行 `idf.py set-target esp32s3`，再通过 `idf.py menuconfig` 选择新思板和匹配的 16 MB Flash 分区。
 
 ## 3. 编译
 
-```bash
-idf.py build
-```
+首次配置会从 ESP-IDF 组件仓库下载依赖（约 470 MB），需要联网。依赖版本记录在 `dependencies.lock`。
 
-首次编译会从 ESP-IDF 组件仓库下载依赖（约 470 MB），需要联网。依赖版本记录在 `dependencies.lock`，一般不需要手动改。
-
-### 复用本地组件改动
-
-[组件补丁](../../patches/local-component-changes.patch)保存了原始本地工程的三处修改，分别针对 `78/esp-ml307 2.2.0` 的 WebSocket 接收缓冲、`78/esp-wifi-connect 2.4.2` 的配网类访问范围，以及 `espressif/esp_lvgl_port 2.6.0` 的 LCD 同步刷屏失败处理。
-
-需要保留这些行为时，请在 `esp32-s3/` 下先运行 `idf.py reconfigure` 下载组件，然后执行：
+从 `esp32-s3/` 运行以下命令。已应用补丁的工作目录可直接运行 `idf.py build`。
 
 ```bash
+idf.py reconfigure
 git apply --check patches/local-component-changes.patch
 git apply patches/local-component-changes.patch
 idf.py build
 ```
 
-重新下载这些组件后需重新应用补丁。
+[组件补丁](../../patches/local-component-changes.patch)保存了原始本地工程的三处修改：
 
+- `78/esp-wifi-connect 2.4.2` 开放声波配网需要调用的方法。缺少此修改时，`afsk_demod.cc` 会因方法是私有成员而编译失败。
+- `78/esp-ml307 2.2.0` 增大 WebSocket 接收缓冲。
+- `espressif/esp_lvgl_port 2.6.0` 处理 LCD 同步刷屏失败。
+
+重新下载这些组件后需重新应用补丁。
 
 ## 4. 编译产物
 

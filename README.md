@@ -18,12 +18,15 @@ ESP32-S3 的 `xiaozhi.bin` 用于后台 OTA，`meijing-xinsi-2.0.4-merged.bin` �
 
 ## ESP32-S3 开发环境
 
-1. 按[乐鑫 ESP-IDF v5.5.1 安装指南](https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32s3/get-started/index.html)安装构建工具和 ESP32-S3 工具链，再在终端激活 ESP-IDF 环境。
+1. 按[乐鑫 ESP-IDF v5.5.1 安装指南](https://docs.espressif.com/projects/esp-idf/en/v5.5.1/esp32s3/get-started/index.html)安装构建工具和 ESP32-S3 工具链，再在终端激活 ESP-IDF 环境。此次验证使用 ESP-IDF Component Manager `2.5.3`。
 2. 获取源码并编译。已随源码提供新思板的示例 `sdkconfig`，使用 ESP32-S3、`CONFIG_BOARD_TYPE_MEIJING_XINSI` 和 16 MB 分区表。
 
    ```bash
+   python -m pip install "idf-component-manager==2.5.3"
    git clone https://github.com/YuKeeH99/xiaoxin.git
    cd xiaoxin/esp32-s3
+   idf.py reconfigure
+   git apply patches/local-component-changes.patch
    idf.py build
    ```
 
